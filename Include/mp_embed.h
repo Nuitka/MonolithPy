@@ -942,11 +942,11 @@ MP_DECL(void) mp_funlockfile(void *e);
 MP_DECL(int) mp_ftrylockfile(void *e);
 
 #ifdef _WIN32
-MP_DECL(int) mp__stat32(const char *path, struct __stat32 *buffer);
+MP_DECL(int) mp__stat32(const char *path, struct _stat32 *buffer);
 MP_DECL(int) mp__stat64(const char *path, struct __stat64 *buffer);
 MP_DECL(int) mp__stat32i64(const char *path, struct _stat32i64 *buffer);
 MP_DECL(int) mp__stat64i32(const char *path, struct _stat64i32 *buffer);
-MP_DECL(int) mp__wstat32(const wchar_t *path, struct __stat32 *buffer);
+MP_DECL(int) mp__wstat32(const wchar_t *path, struct _stat32 *buffer);
 MP_DECL(int) mp__wstat64(const wchar_t *path, struct __stat64 *buffer);
 MP_DECL(int) mp__wstat32i64(const wchar_t *path, struct _stat32i64 *buffer);
 MP_DECL(int) mp__wstat64i32(const wchar_t *path, struct _stat64i32 *buffer);
@@ -1546,7 +1546,7 @@ ALWAYS_INLINE MP_DECL(int) _fflush(void *stream) {
 }
 
 #ifdef _WIN32
-ALWAYS_INLINE MP_DECL(int) _stat32(const char *path, struct __stat32 *buffer) {
+ALWAYS_INLINE MP_DECL(int) _stat32(const char *path, struct _stat32 *buffer) {
     return mp__stat32(path, buffer);
 }
 
@@ -1563,7 +1563,7 @@ ALWAYS_INLINE MP_DECL(int) _stat64i32(const char *path, struct _stat64i32 *buffe
 }
 
 
-ALWAYS_INLINE MP_DECL(int) _wstat32(const wchar_t *path, struct __stat32 *buffer) {
+ALWAYS_INLINE MP_DECL(int) _wstat32(const wchar_t *path, struct _stat32 *buffer) {
     return mp__wstat32(path, buffer);
 }
 
