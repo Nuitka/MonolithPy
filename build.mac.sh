@@ -340,10 +340,10 @@ make install
 cd ../..
 fi
 
-if [ ! -d expat-2.10.0 ]; then
-download_file https://github.com/libexpat/libexpat/releases/download/R_2_10_0/expat-2.10.0.tar.gz expat.tar.gz
+if [ ! -d expat-2.11.0 ]; then
+download_file https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.gz expat.tar.gz
 tar -xf expat.tar.gz
-cd expat-2.10.0
+cd expat-2.11.0
 ./configure --prefix=${PREFIX} --disable-shared
 make -j$(sysctl -n hw.ncpu)
 make install
