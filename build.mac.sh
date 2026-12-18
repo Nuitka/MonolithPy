@@ -248,11 +248,10 @@ make install
 cd ..
 fi
 
-if [ ! -d zlib-latest ]; then
-download_file https://www.zlib.net/current/zlib.tar.gz zlib.tar.gz
+if [ ! -d zlib-1.4 ]; then
+download_file https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz zlib.tar.gz
 tar -xf zlib.tar.gz
-mv zlib-* zlib-latest
-cd zlib-latest
+cd zlib-1.4
 ./configure --prefix=${PREFIX} --static
 make -j$(sysctl -n hw.ncpu)
 make install
