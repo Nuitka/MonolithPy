@@ -3,6 +3,7 @@
 import argparse
 import os
 import pathlib
+import socket
 import sys
 import time
 import urllib.error
@@ -11,8 +12,10 @@ import zipfile
 
 
 def retrieve_with_retries(download_location, output_path, reporthook,
-                          max_retries=7):
+                          max_retries=7, timeout=60):
     """Download a file with exponential backoff retry and save to disk."""
+    # urlretrieve takes no timeout; without one a stalled server blocks forever.
+    socket.setdefaulttimeout(timeout)
     for attempt in range(max_retries + 1):
         try:
             resp = urllib.request.urlretrieve(
@@ -20,7 +23,7 @@ def retrieve_with_retries(download_location, output_path, reporthook,
                 output_path,
                 reporthook=reporthook,
             )
-        except (urllib.error.URLError, ConnectionError) as ex:
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as ex:
             if attempt == max_retries:
                 msg = f"Download from {download_location} failed."
                 raise OSError(msg) from ex
